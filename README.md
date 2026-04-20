@@ -7,8 +7,6 @@ Simple Firefox extension for proxy management:
 
 ## Proxy input format
 - `host:port` or `host:port:user:pass`
-- Example auth: `140.233.186.33:46014:263D7UJX:WA7L9D3Y`
-- Example no-auth: `140.233.186.33:46014`
 - Protocol is selected separately: `http` or `socks5`
 - You can set custom profile name
 
