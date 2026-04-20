@@ -2,80 +2,235 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg: #0b1220;
+  --card: #141d30;
+  --card-border: #263454;
+  --text: #e5ecff;
+  --muted: #8ea1c7;
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --danger: #ef4444;
+  --input: #0f1729;
+  --success-bg: #173a29;
+  --error-bg: #3d1820;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-size: 13px;
-  color: #111;
-  background: #f3f4f6;
+  color: var(--text);
+  background: radial-gradient(circle at 30% -20%, #1f2c49, var(--bg) 58%);
 }
 
 .container {
-  width: 360px;
+  width: 410px;
   padding: 12px;
+}
+
+.card {
+  background: linear-gradient(180deg, #18253b, var(--card));
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
+  gap: 12px;
+  padding: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
 }
 
 .header h1 {
   margin: 0;
   font-size: 16px;
+  font-weight: 700;
 }
 
 .section {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 10px;
+  padding: 11px;
   margin-bottom: 10px;
 }
 
-.section h2 {
-  margin: 0 0 8px;
-  font-size: 14px;
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  cursor: pointer;
 }
 
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-track {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: #334156;
+  border: 1px solid #4b5e80;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f8fbff;
+  transition: transform 0.2s ease;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--accent);
+  border-color: #72a4ff;
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(22px);
+}
+
+.switch-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .label {
   display: block;
   margin-bottom: 4px;
-  margin-top: 8px;
+  margin-top: 10px;
   font-weight: 600;
+  color: #c4d2f0;
+}
+
+.label:first-of-type {
+  margin-top: 0;
+}
+
+.section-toggle,
+.sub-toggle {
+  width: 100%;
+  border: 1px solid #32486f;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #dbe8ff;
+  background: #122036;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.sub-toggle {
+  margin-top: 10px;
+  font-size: 13px;
+  background: #0f1c2f;
+}
+
+.chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #8ea1c7;
+  border-bottom: 2px solid #8ea1c7;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.section-toggle[aria-expanded="true"] .chevron,
+.sub-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(225deg);
+}
+
+.section-content {
+  margin-top: 10px;
+}
+
+.section-content.collapsed {
+  display: none;
+}
+
+.add-form-content {
+  margin-top: 10px;
+}
+
+.add-form-content.collapsed {
+  display: none;
 }
 
 input,
 select,
 button {
   width: 100%;
-  padding: 7px 8px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  padding: 9px 10px;
+  border: 1px solid #33486f;
+  border-radius: 8px;
   font-size: 13px;
+  color: var(--text);
+  background: var(--input);
+  outline: none;
+}
+
+input::placeholder {
+  color: #7088b6;
+}
+
+input:focus,
+select:focus {
+  border-color: #5b93ff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
 
 button {
-  border: 0;
-  background: #2563eb;
-  color: #fff;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  border: 1px solid #5c97ff;
+  color: #f8fbff;
   cursor: pointer;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.06s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(1px);
 }
 
 button.secondary {
-  background: #6b7280;
+  border-color: #4a5a78;
+  background: #2a354c;
+  color: #d7def3;
 }
 
 button.danger {
-  background: #dc2626;
+  border-color: #ff7f8b;
+  background: #b92836;
 }
 
 .actions {
@@ -85,12 +240,33 @@ button.danger {
   margin-top: 10px;
 }
 
+.hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.profiles-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.profiles-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.profiles-list::-webkit-scrollbar-thumb {
+  background: #3a4d73;
+  border-radius: 999px;
+}
+
 .profile-item {
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  padding: 8px;
+  border: 1px solid #31425f;
+  border-radius: 10px;
+  padding: 9px;
   margin-bottom: 8px;
-  background: #fafafa;
+  background: #101a2c;
 }
 
 .profile-item:last-child {
@@ -106,11 +282,27 @@ button.danger {
 
 .profile-name {
   font-weight: 700;
+  color: #dfe8ff;
+}
+
+.profile-badge {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  line-height: 1.4;
+  border: 1px solid #3a4d73;
+  color: var(--muted);
+}
+
+.profile-badge.active {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: #5a93ff;
+  color: #dbe9ff;
 }
 
 .profile-meta {
   margin-top: 4px;
-  color: #374151;
+  color: #96a9cf;
   font-size: 12px;
   word-break: break-word;
 }
@@ -124,16 +316,28 @@ button.danger {
 
 .empty {
   font-size: 12px;
-  color: #4b5563;
+  color: var(--muted);
+  margin: 4px 0 0;
 }
 
 .status {
-  min-height: 18px;
-  margin: 2px 0 0;
+  min-height: 20px;
+  margin: 0;
+  padding: 8px 10px;
   font-size: 12px;
-  color: #111827;
+  color: #c8d8ff;
+  border: 1px solid #2e4269;
+  background: #101b31;
 }
 
 .status.error {
-  color: #b91c1c;
+  border-color: #7f3643;
+  color: #ffd5db;
+  background: var(--error-bg);
+}
+
+.status.success {
+  border-color: #2f6b4c;
+  color: #d8ffe9;
+  background: var(--success-bg);
 }

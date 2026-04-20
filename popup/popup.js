@@ -7,7 +7,11 @@ let extensionState = {
 const elements = {
   enabledToggle: document.getElementById("enabled-toggle"),
   activeProfile: document.getElementById("active-profile"),
+  profilesToggle: document.getElementById("profiles-toggle"),
+  profilesContent: document.getElementById("profiles-content"),
   profilesList: document.getElementById("profiles-list"),
+  addFormToggle: document.getElementById("add-form-toggle"),
+  addFormContent: document.getElementById("add-form-content"),
   form: document.getElementById("profile-form"),
   formTitle: document.getElementById("form-title"),
   profileId: document.getElementById("profile-id"),
@@ -21,6 +25,20 @@ const elements = {
 function setStatus(message, isError = false) {
   elements.status.textContent = message;
   elements.status.classList.toggle("error", isError);
+  elements.status.classList.toggle("success", !isError && Boolean(message));
+}
+
+function setPanelExpanded(button, content, expanded) {
+  button.setAttribute("aria-expanded", expanded ? "true" : "false");
+  content.classList.toggle("collapsed", !expanded);
+}
+
+function setProfilesExpanded(expanded) {
+  setPanelExpanded(elements.profilesToggle, elements.profilesContent, expanded);
+}
+
+function setAddFormExpanded(expanded) {
+  setPanelExpanded(elements.addFormToggle, elements.addFormContent, expanded);
 }
 
 async function sendMessage(payload) {
@@ -97,7 +115,13 @@ function renderProfiles() {
     name.textContent = profile.name;
 
     const active = document.createElement("span");
-    active.textContent = profile.id === extensionState.activeProfileId ? "Active" : "";
+    active.className = "profile-badge";
+    if (profile.id === extensionState.activeProfileId) {
+      active.textContent = "ACTIVE";
+      active.classList.add("active");
+    } else {
+      active.textContent = "SAVED";
+    }
 
     top.appendChild(name);
     top.appendChild(active);
@@ -156,6 +180,8 @@ function fillFormForProfile(profileId) {
   elements.profileName.value = profile.name;
   elements.profileType.value = profile.type === "socks5" ? "socks5" : "http";
   elements.proxyLine.value = toProxyLine(profile);
+  setProfilesExpanded(true);
+  setAddFormExpanded(true);
 }
 
 async function reloadState() {
@@ -219,6 +245,7 @@ async function onSaveProfile(event) {
     });
     renderState();
     resetForm();
+    setAddFormExpanded(false);
     setStatus("Profile saved.");
   } catch (error) {
     setStatus(error instanceof Error ? error.message : "Cannot save profile.", true);
@@ -276,10 +303,19 @@ async function onProfilesAction(event) {
 function bindEvents() {
   elements.enabledToggle.addEventListener("change", onToggleEnabled);
   elements.activeProfile.addEventListener("change", onActiveProfileChange);
+  elements.profilesToggle.addEventListener("click", () => {
+    const expanded = elements.profilesToggle.getAttribute("aria-expanded") === "true";
+    setProfilesExpanded(!expanded);
+  });
+  elements.addFormToggle.addEventListener("click", () => {
+    const expanded = elements.addFormToggle.getAttribute("aria-expanded") === "true";
+    setAddFormExpanded(!expanded);
+  });
   elements.form.addEventListener("submit", onSaveProfile);
   elements.profilesList.addEventListener("click", onProfilesAction);
   elements.cancelEdit.addEventListener("click", () => {
     resetForm();
+    setAddFormExpanded(false);
     setStatus("Edit cancelled.");
   });
 }
@@ -287,10 +323,12 @@ function bindEvents() {
 async function init() {
   bindEvents();
   resetForm();
+  setProfilesExpanded(false);
+  setAddFormExpanded(false);
 
   try {
     await reloadState();
-    setStatus("Ready.");
+    setStatus("Ready to use.");
   } catch (error) {
     setStatus(error instanceof Error ? error.message : "Cannot load extension state.", true);
   }
